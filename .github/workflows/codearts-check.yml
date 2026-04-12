@@ -26,7 +26,7 @@ jobs:
           project_id: fe8047ca9e17498a92828c588f34a822
           project_name: DevOps全流程样例项目
           repo_url: https://github.com/Jo-joker/maven-demo.git
-          branch: master
+          branch: main
           task_name: codeup-demo-master-check
           repo_type: GitHub
           rule_language: Java
