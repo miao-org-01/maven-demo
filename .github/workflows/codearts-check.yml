@@ -25,7 +25,7 @@ jobs:
           iam_project_name: cn-north-4
           project_id: fe8047ca9e17498a92828c588f34a822
           project_name: DevOps全流程样例项目
-          repo_url: maven-demo
+          repo_url: https://github.com/Jo-joker/maven-demo.git
           branch: master
           task_name: codeup-demo-master-check
           repo_type: GitHub
