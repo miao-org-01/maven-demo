@@ -19,12 +19,12 @@ jobs:
         uses: Jo-joker/GitHubAction@main
         with:
           codearts_endpoint: ${{ secrets.CODEARTS_ENDPOINT }}
-          iam_domain_name: jo-joker
-          iam_username: jo-joker
+          iam_domain_name: hw_008618092139389_01
+          iam_username: hw_008618092139389_01
           iam_password: ${{ secrets.IAM_PASSWORD }}
           iam_project_name: cn-north-4
-          project_id: ${{ secrets.CODEARTS_PROJECT_ID }}
-          project_name: ${{ secrets.CODEARTS_PROJECT_NAME }}
+          project_id: fe8047ca9e17498a92828c588f34a822
+          project_name: DevOps全流程样例项目
           repo_url: maven-demo
           branch: master
           task_name: codeup-demo-master-check
