@@ -1,0 +1,1 @@
+本文件夹存放CodeArts Check的静态检查分析报告
