@@ -8,10 +8,11 @@
 name: Build with java
 
 on:
-  push:
-    branches: [ "develop","master","develop001" ]
-  pull_request_target: 
-    branches: [ "master" ,"develop001"]
+  #push:
+  #  branches: [ "develop","master","develop001" ]
+  #pull_request_target: 
+  #  branches: [ "master" ,"develop001"]
+  workflow_dispatch: 
 
 jobs:
   echoRepoName:
