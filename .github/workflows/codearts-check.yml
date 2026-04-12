@@ -19,8 +19,8 @@ jobs:
         uses: Jo-joker/GitHubAction@main
         with:
           codearts_endpoint: ${{ secrets.CODEARTS_ENDPOINT }}
-          iam_domain_name: ${{ secrets.IAM_USERNAME }}
-          iam_username: ${{ secrets.IAM_USERNAME }}
+          iam_domain_name: jo-joker
+          iam_username: jo-joker
           iam_password: ${{secrets.IAM_PASSWORD }}
           iam_project_name: cn-north-4
           project_id: ${{ secrets.CODEARTS_PROJECT_ID }}
