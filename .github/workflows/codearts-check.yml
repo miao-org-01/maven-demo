@@ -10,7 +10,7 @@ jobs:
   demo:
     runs-on: ubuntu-latest
     steps:
-      - run: sleep 30
+      - run: sleep 5
   analyze:
     runs-on: ubuntu-latest
     permissions:
