@@ -1,0 +1,70 @@
+类别,限制项,限制值,单位,说明,是否可联系Support提升
+Workflow级别,单仓库Workflow文件数量,无明确上限,-,.github/workflows/下可放置多个.yml文件,否
+Workflow级别,Workflow单次运行最长时间,35,天,包含执行时间+等待审批时间 超时后自动取消,否
+Workflow级别,Environment审批等待时间,30,天,等待Environment部署审批的最长时间,否
+Workflow级别,Workflow运行重试次数,50,次/Workflow Run,单次Workflow Run最多re-run 50次(含全量重试和部分Job重试),是
+Workflow级别,单次Workflow Run最大Job数(Matrix展开后),256,个/Workflow Run,Job Matrix展开后的总Job数不超过256,否
+Workflow级别,workflow_dispatch最大输入数,25,个,2025年12月从10个提升到25个,否
+Workflow级别,workflow_run触发的上游Workflow数,无明确上限,-,workflows数组中可列出多个Workflow名称,否
+Workflow级别,workflow_call嵌套层级,10,层,Caller→Reusable→Reusable→...最多10层嵌套,否
+Workflow级别,workflow_call单文件可调用的唯一可复用Workflow数,50,个,包含整棵嵌套调用树中的所有唯一Workflow,否
+Job级别,GitHub-Hosted Runner Job最长执行时间,6,小时,超时后Job被终止并标记为失败,否
+Job级别,Self-Hosted Runner Job最长执行时间,5,天,超时后Job被终止并标记为失败,否
+Job级别,Self-Hosted Runner Job排队等待时间,24,小时,等待Runner领取超过24小时自动取消,否
+Job级别,单Job最大Step数,无官方明确上限,-,未在官方文档中列出硬性限制,否
+并发限制,标准Runner并发Job数(Free计划),20,个,总并发Job数,是
+并发限制,标准Runner并发Job数(Pro计划),40,个,总并发Job数,是
+并发限制,标准Runner并发Job数(Team计划),60,个,总并发Job数,是
+并发限制,标准Runner并发Job数(Enterprise计划),500,个,总并发Job数,是
+并发限制,Larger Runner并发Job数(Team计划),1000,个,总并发Job数,是
+并发限制,Larger Runner并发Job数(Enterprise计划),1000,个,总并发Job数,是
+并发限制,标准Runner macOS最大并发(Free/Pro/Team),5,个,macOS并发在标准Runner和Larger Runner之间共享,是
+并发限制,标准Runner macOS最大并发(Enterprise),50,个,macOS并发在标准Runner和Larger Runner之间共享,是
+并发限制,Larger Runner GPU最大并发(Team/Enterprise),100,个,GPU Runner并发限制,是
+触发与排队,触发事件速率,1500,事件/10秒/仓库,超出后新事件会被丢弃,是
+触发与排队,Workflow Run入队速率,500,个/10秒,超出后由Webhook事件触发的Run会被阻塞不入队,否
+Runner限制,Runner注册速率,1500,个/5分钟,每个仓库/组织/企业的注册速率限制,是
+Runner限制,单Runner Group最大Runner数,10000,个,同一Runner Group中的最大注册Runner数,否
+Runner限制,Larger Runner静态IP数,10,个/企业或组织,每个企业和组织最多10个静态IP,是
+Runner限制,VNet注入私有IP缓冲,30,%,需要在最大并发基础上预留30%IP地址缓冲,否
+Secrets限制,Organization Secrets数量,1000,个,组织级别最多1000个,否
+Secrets限制,Repository Secrets数量,100,个/仓库,每个仓库最多100个,否
+Secrets限制,Environment Secrets数量,100,个/Environment,每个Environment最多100个,否
+Secrets限制,单个Workflow可访问的Organization Secrets数,100,个,如仓库有权访问超过100个 按名称字母排序取前100个,否
+Secrets限制,单个Secret大小,48,KB,超过需使用加密文件+base64等变通方案,否
+Variables限制,Organization Variables数量,1000,个,组织级别最多1000个,否
+Variables限制,Repository Variables数量,500,个/仓库,每个仓库最多500个,否
+Variables限制,Environment Variables数量,100,个/Environment,每个Environment最多100个,否
+Variables限制,单个Variable大小,48,KB,与Secret大小限制相同,否
+Variables限制,单次Workflow Run的Repo+Org Variables总大小,256,KB,超出后按字母排序只加载前256KB内的变量,否
+Cache限制,单仓库缓存存储(免费额度),10,GB,可通过按量付费超出此限制(需Pro/Team/Enterprise计划),否
+Cache限制,Cache上传速率,200,次/分钟/仓库,每个仓库每分钟最多200次Cache写入,否
+Cache限制,Cache下载速率,1500,次/分钟/仓库,每个仓库每分钟最多1500次Cache读取,否
+Cache限制,Cache删除速率,400,次/分钟/仓库,每个仓库每分钟最多400次Cache删除操作,否
+Cache限制,Cache Key最大长度,512,字符,-,否
+Cache限制,Cache条目未访问的保留时间,7,天(默认),超过未访问时间的条目会被自动淘汰 管理员可配置,否
+Artifact与存储,Artifact存储容量(Free),500,MB,-,否
+Artifact与存储,Artifact存储容量(Pro),1,GB,-,否
+Artifact与存储,Artifact存储容量(Team),2,GB,-,否
+Artifact与存储,Artifact存储容量(Enterprise Cloud),50,GB,-,否
+Artifact与存储,每月包含分钟数(Free),2000,分钟/月,-,否
+Artifact与存储,每月包含分钟数(Pro),3000,分钟/月,-,否
+Artifact与存储,每月包含分钟数(Team),3000,分钟/月,-,否
+Artifact与存储,每月包含分钟数(Enterprise Cloud),50000,分钟/月,-,否
+Artifact与存储,Artifact默认保留天数,90,天,可通过retention-days参数自定义(1~90天),否
+Annotation限制,每个Step的Warning注解数,10,个/Step,Problem Matcher产生的Warning,否
+Annotation限制,每个Step的Error注解数,10,个/Step,Problem Matcher产生的Error,否
+Annotation限制,每个Step的Notice注解数,10,个/Step,Problem Matcher产生的Notice,否
+Annotation限制,每个Job的总注解数,50,个/Job,所有Step注解的总和,否
+Annotation限制,每次Run的系统注解数,50,个/Run,系统级别的注解(非用户创建),否
+API速率限制,GITHUB_TOKEN请求速率,1000,次/小时/仓库,Enterprise Cloud为15000次/小时,否
+API速率限制,个人访问令牌(PAT)请求速率,5000,次/小时,Enterprise Cloud的App可达15000次/小时,否
+API速率限制,GitHub App Installation Token请求速率,5000,次/小时(基础),随用户和仓库数量递增 最高12500次/小时,否
+API速率限制,未认证请求速率,60,次/小时,按IP地址计算,否
+Docker Hub限制,GitHub-Hosted Runner拉取公共镜像,不受限制,-,Docker Hub速率限制不适用,否
+Docker Hub限制,GitHub-Hosted Runner拉取私有镜像,受限制,-,受Docker Hub速率限制约束,否
+Docker Hub限制,Self-Hosted Runner拉取任何镜像,受限制,-,始终受Docker Hub速率限制约束,否
+其他限制,Reusable Workflow env上下文传递,不继承,-,Caller的env不会传递给Called Workflow,否
+其他限制,GITHUB_TOKEN权限继承,只能降低不能提升,-,嵌套Workflow链中权限只能逐级收窄,否
+其他限制,Job Summary(GITHUB_STEP_SUMMARY)大小,1024,KB/Step,每个Step可写入的Summary Markdown大小,否
+其他限制,Workflow Run Logs保留天数,90,天(默认),由GITHUB_RETENTION_DAYS环境变量体现 管理员可修改,否
