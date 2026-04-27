@@ -18,8 +18,8 @@ jobs:
           echo "- **Build**: ✅ Success" >> $GITHUB_STEP_SUMMARY
           echo "- **Test**: ✅ All tests passed" >> $GITHUB_STEP_SUMMARY
       - run: |
-          echo "- **Build**: ✅ Failed" >> $GITHUB_STEP_SUMMARY
-          echo "- **Test**: ✅ All tests no passed" >> $GITHUB_STEP_SUMMARY
+          echo "- **Build**: ✅ Failed" > $GITHUB_STEP_SUMMARY
+          echo "- **Test**: ✅ All tests no passed" > $GITHUB_STEP_SUMMARY
   analyze:
     runs-on: ubuntu-latest
     permissions:
