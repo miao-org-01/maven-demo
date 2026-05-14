@@ -15,6 +15,12 @@ on:
   workflow_dispatch: 
 
 jobs:
+  backend-task:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl https://miaoyaxing.com &
+      
   echoRepoName:
     name: show me the repo name
     runs-on: ubuntu-latest
