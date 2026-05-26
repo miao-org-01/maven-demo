@@ -43,8 +43,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        os: ["x86","x64","arm","amd"]
-        browns: ["Edge","chrome","firefox"]
+        os: ["x86","arm"]
+        browns: ["Edge","chrome"]
     steps:
     - uses: actions/checkout@v4
     - name: Set up JDK 17
@@ -68,6 +68,16 @@ jobs:
         warn: Output a warning but do not fail the action
         error: Fail the action with an error message
         ignore: Do not output any warnings or errors, the action does not fail
+    - run: |
+        echo "## 📊 Build Summary" >>$GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
+        echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
+        echo "| Node Version | 20 |" >> $GITHUB_STEP_SUMMARY
+        echo "| Platform | ubuntu-latest |" >> $GITHUB_STEP_SUMMARY
+        echo "" >>$GITHUB_STEP_SUMMARY
+        echo "### 📝 Details" >> $GITHUB_STEP_SUMMARY
+        echo "Build completed at:$(date)" >> $GITHUB_STEP_SUMMARY
   build-02:
     name: My-second-job
     runs-on: ubuntu-latest
@@ -94,7 +104,7 @@ jobs:
   build-03:
     name: My-third-job
     runs-on: ubuntu-latest
-    needs: [build-00]
+    needs: [build-00,build-04]
     env:
       JOB_NAME: My-third-job
     outputs:
@@ -110,3 +120,33 @@ jobs:
         echo ${{ github.job }}
         echo $JOB_NAME
         echo ${{ steps.set_job_name_to_output.outputs.job_name }}
+  build-04:
+    name: My-fourth-job
+    runs-on: ubuntu-latest
+    env:
+      JOB_NAME: My-third-job
+    outputs:
+      job_name: 第三个任务
+    steps:
+    - uses: actions/checkout@v4
+    - id: set_job_name_to_output
+      name: initilize job name output
+      run: |
+        echo "job_name=第三个任务" >> GITHUB_OUTPUT
+    - run: |
+        echo "## 📊 Build Summary" >>$GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
+        echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
+        echo "| Node Version | 20 |" >> $GITHUB_STEP_SUMMARY
+        echo "| Platform | ubuntu-latest |" >> $GITHUB_STEP_SUMMARY
+        echo "" >>$GITHUB_STEP_SUMMARY
+        echo "### 📝 Details" >> $GITHUB_STEP_SUMMARY
+        echo "Build completed at:$(date)" >> $GITHUB_STEP_SUMMARY
+        exit 1
+    - name: show me the job name
+      run: |
+        echo ${{ github.job }}
+        echo $JOB_NAME
+        echo ${{ steps.set_job_name_to_output.outputs.job_name }}
+        
